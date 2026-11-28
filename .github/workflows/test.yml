@@ -359,7 +359,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --no-cache-dir --upgrade pip
-          python -m pip install --no-cache-dir build
+          python -m pip install --no-cache-dir build pytest
           make install-no-extras-for-test
 
       - name: Show dependencies

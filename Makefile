@@ -1,4 +1,4 @@
-clean: clean-pyc clean-ipynb clean-catboost clean-build clean-test
+clean: clean-pyc clean-ipynb clean-catboost clean-build clean-test clean-progress_board
 
 clean-progress_board:
 	find . -name '*.csv~' -exec rm -f {} +
@@ -30,16 +30,16 @@ clean-test:
 
 test-search_space:
 	cd tests/; \
-		i=0; while [ "$$i" -le 100 ]; do \
+		i=0; while [ "$$i" -lt 100 ]; do \
 			i=$$((i + 1));\
 			pytest -q test_search_spaces.py; \
 	done
 
 test-pytest:
-	python -m pytest --durations=10 -x -p  no:warnings tests/; \
+	python -m pytest --durations=10 -x -p  no:warnings tests/
 
 test-src:
-	python -m pytest --durations=10 --verbose -x -p  no:warnings src/hyperactive/; \
+	python -m pytest --durations=10 --verbose -x -p  no:warnings src/hyperactive/
 
 test-timings:
 	cd tests/_local_test_timings; \
@@ -54,12 +54,12 @@ test-examples:
 	cd tests; \
 		python _test_examples.py
 
-test-extensive: test test-local test-examples
+test-extensive: test test-examples
 
 push: test
 	git push
 
-release: reinstall test-extensive
+release: reinstall build test-extensive
 	python -m twine upload dist/*
 
 dist:
@@ -87,7 +87,7 @@ install-all-extras:
 	python -m pip install --no-cache-dir .[all_extras]
 
 install-no-extras-for-test:
-	python -m pip install --no-cache-dir .[test]
+	python -m pip install --no-cache-dir .
 
 install-all-extras-for-test:
 	python -m pip install --no-cache-dir .[all_extras,test,test_parallel_backends,sktime-integration]
