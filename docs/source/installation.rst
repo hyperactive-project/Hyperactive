@@ -38,6 +38,10 @@ For additional functionality, you can install optional extras:
     # Sktime/skpro integration for time series
     pip install hyperactive[sktime-integration]
 
+The ``all_extras`` option includes both integration extras above, as well as
+Optuna, CMA-ES, PyTorch Lightning, and LightGBM. Python-version restrictions
+still apply: ``sktime`` is only included on Python < 3.14.
+
 
 Development Installation
 ^^^^^^^^^^^^^^^^^^^^^^^^

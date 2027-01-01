@@ -170,7 +170,7 @@ jobs:
 
       - name: Run API smoke tests
         run: |
-          python -m pytest tests/test_smoke_api.py -v -p no:warnings
+          python -m pytest tests/test_smoke_api.py tests/test_packaging.py -v -p no:warnings
 
   # ===========================================================================
   # STAGE 2: Targeted tests (only for changed areas, fast feedback)
